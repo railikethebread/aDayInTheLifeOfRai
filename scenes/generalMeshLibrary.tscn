@@ -37,6 +37,30 @@ size = Vector3(0, 0, 0)
 [sub_resource type="BoxMesh" id="BoxMesh_lm6f3"]
 size = Vector3(1, 0.5, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+
+[sub_resource type="Gradient" id="Gradient_7numd"]
+colors = PackedColorArray(0.78352344, 0.7835234, 0.7835234, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fcnqv"]
+frequency = 0.0173
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3gngh"]
+noise = SubResource("FastNoiseLite_fcnqv")
+color_ramp = SubResource("Gradient_7numd")
+seamless = true
+in_3d_space = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_d0u6y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_color = Color(0.2509804, 0.09803922, 0, 1)
+albedo_texture = SubResource("NoiseTexture2D_3gngh")
+metallic = 0.26
+metallic_specular = 0.41
+roughness_texture = SubResource("NoiseTexture2D_d0u6y")
+roughness_texture_channel = 4
+
 [node name="generalMeshLibrary" type="Node3D" unique_id=489591774]
 
 [node name="cube" type="MeshInstance3D" parent="." unique_id=1168212676]
@@ -72,4 +96,16 @@ physics_material_override = SubResource("PhysicsMaterial_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="halfCube/StaticBody3D" unique_id=666501723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0036010742, 0)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="dirt" type="MeshInstance3D" parent="." unique_id=1672667744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.8560314)
+layers = 3
+mesh = SubResource("BoxMesh_yf5fn")
+surface_material_override/0 = SubResource("StandardMaterial3D_57qmd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="dirt" unique_id=1368353182]
+physics_material_override = SubResource("PhysicsMaterial_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dirt/StaticBody3D" unique_id=1718958290]
 shape = SubResource("BoxShape3D_yf5fn")

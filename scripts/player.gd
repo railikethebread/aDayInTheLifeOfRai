@@ -10,6 +10,8 @@ var looksens = 25
 var height = 0.6
 
 func _ready() -> void:
+	global.updatePlayerSavedPosition(self.position)
+	
 	self.scale = Vector3(height,height,height)
 	animator.play("idle")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -22,9 +24,12 @@ func _physics_process(delta: float) -> void:
 		animator.play("idle")
 	
 	move_and_slide()
+	
+	if randi_range(0,100) == 3:
+		cameraTilt()
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.as_text() in ["W","A","S","D"]:
 		var input_dir := Input.get_vector("d", "a", "s", "w")
 		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -36,6 +41,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			velocity.z = move_toward(velocity.z, 0, speed)
 		if animator.current_animation != "walkAction":
 			animator.play("walkAction")
+			
+		global.updatePlayerSavedPosition(self.position)
+		
+	if event.is_action_pressed("leanLeft"):
+		$Camera3D.rotate_z(-0.01)
+	if event.is_action_pressed("leanRight"):
+		$Camera3D.rotate_z(0.01)
+	
 	#if event.is_action("ui_accept") and is_on_floor():
 	#	velocity.y = sqrt(4 * jump)
 	
@@ -50,3 +63,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func cameraTilt():
+	var old = $Camera3D.rotation.z
+	global.playerTilt()
+	
+	$Camera3D.rotate_z(lerpf(old,global.stats["tilt"],1))

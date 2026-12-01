@@ -8,6 +8,29 @@
 radius = 1.0
 height = 6.75
 
+[sub_resource type="Environment" id="Environment_g4v7s"]
+glow_enabled = true
+glow_intensity = 0.0
+glow_bloom = 1.0
+fog_enabled = true
+fog_sun_scatter = 3.0
+
+[sub_resource type="Gradient" id="Gradient_na57f"]
+offsets = PackedFloat32Array(0, 0.99375)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.1764706)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7y2mj"]
+noise_type = 5
+frequency = 1.0
+offset = Vector3(0, 0, 3)
+fractal_type = 3
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g4v7s"]
+noise = SubResource("FastNoiseLite_7y2mj")
+color_ramp = SubResource("Gradient_na57f")
+in_3d_space = true
+
 [node name="player" type="CharacterBody3D" unique_id=1897458893]
 script = ExtResource("1_l40og")
 
@@ -81,8 +104,15 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1563386402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.792261, -0.03536582)
 cull_mask = 1048063
+environment = SubResource("Environment_g4v7s")
 current = true
 fov = 90.0
+
+[node name="textureRect" type="TextureRect" parent="Camera3D" unique_id=1545525365]
+visible = false
+offset_right = 1331.0
+offset_bottom = 1331.0
+texture = SubResource("NoiseTexture2D_g4v7s")
 
 [node name="ui" type="Control" parent="." unique_id=1089491143]
 layout_mode = 3

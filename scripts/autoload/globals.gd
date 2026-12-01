@@ -6,8 +6,17 @@ var stats = {
 	"base":1,
 	"painLevel":0,
 	"lightLevel":0,
-	"volumeLevel":0
+	"volumeLevel":0,
+	"tilt":0,
+	"tiltDir":0,
+	"playerPos":null
 }
+
+func updatePlayerSavedPosition(pos:Vector3):
+	stats["playerPos"] = pos
+	
+func getPlayerSavedPosition():
+	return stats["playerPos"]
 
 func update(stat:String,attribute:String,value,modifier:String):
 	if stats.has(stat):
@@ -28,3 +37,7 @@ func evaluatePain():
 		total += 1
 	
 	return total
+	
+func playerTilt():
+	stats["tilt"] += float(evaluatePain())/1000
+	
