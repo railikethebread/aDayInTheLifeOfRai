@@ -8,7 +8,7 @@ var stats = {
 	"lightLevel":0,
 	"volumeLevel":0,
 	"tilt":0,
-	"tiltDir":0,
+	"tiltDir":1,
 	"playerPos":null
 }
 
@@ -37,7 +37,3 @@ func evaluatePain():
 		total += 1
 	
 	return total
-	
-func playerTilt():
-	stats["tilt"] += float(evaluatePain())/1000
-	

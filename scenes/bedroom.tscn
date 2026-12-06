@@ -22,7 +22,7 @@ data = {
 metadata/_editor_floor_ = Vector3(12, 0, -1)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1232573922]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2331543, 9.899048)
+transform = Transform3D(0.9169976, 0, -0.3988927, 0, 1, 0, 0.3988927, 0, 0.9169976, 0, 4.593115, 3.981495)
 
 [node name="details" type="Node3D" parent="." unique_id=1148895617]
 

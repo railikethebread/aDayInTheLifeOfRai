@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bdauukqpxdox6"]
+
+[ext_resource type="PackedScene" uid="uid://00rptj7br6qu" path="res://blenderFiles/car.blend" id="1_i2rq1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ymfec"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p0rvu"]
+points = PackedVector3Array(2.1, -1.055085, 7.370525, -1.8765999, -2.9109864, -0.8927577, 1.8785, -2.911552, -0.89355564, -2.1, 2.0949724, -2.2294755, -2.0923483, -2.1, 6.756114, 2.0823166, 2.0721984, 6.1405168, 2.1, 2.0936708, -2.2270253, -2.0812447, 2.0721984, 6.1405168, 1.8785, -2.911552, 5.4605603, 2.1788692, -1.3888235, -2.407298, -2.1777973, -1.5446929, -1.6274943, -1.8765999, -2.9109864, 5.459895, -2.1, -1.055391, 7.372975, 2.0934203, -2.1, 6.756114, -1.9471288, -1.2900107, -1.8800558, -1.8765999, -2.4774141, -1.4709296, 2.077518, -1.4940244, 7.3191376, 1.8785, -2.7668343, -1.1840659, -2.076446, -1.4940244, 7.3191376, 2.1788692, -1.5446929, -1.9403906, 2.0914788, -0.6047976, 7.201344, -1.8765999, -2.7663019, -1.1832011, 1.8785, -2.4778798, -1.4718606, -2.090407, -0.6047976, 7.201344)
+
+[node name="car" type="RigidBody3D" unique_id=1024870448]
+physics_material_override = SubResource("PhysicsMaterial_ymfec")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2056859514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+shape = SubResource("ConvexPolygonShape3D_p0rvu")
+
+[node name="car" parent="." unique_id=1448984676 instance=ExtResource("1_i2rq1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
