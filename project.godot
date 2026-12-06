@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="aDayInTheLifeOfRai"
-run/main_scene="uid://bdmtfbsf7yu6g"
+run/main_scene="uid://0mep02yn3c3u"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://resources/images/icon.svg"
 
 [autoload]
 
 global="*uid://dl7pfptpj2uic"
+music="*uid://bayrykq85qr0"
 
 [display]
 

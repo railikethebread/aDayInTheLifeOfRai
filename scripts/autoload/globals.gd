@@ -12,6 +12,10 @@ var stats = {
 	"playerPos":null
 }
 
+var settings = {
+	"volume":0
+}
+
 func updatePlayerSavedPosition(pos:Vector3):
 	stats["playerPos"] = pos
 	

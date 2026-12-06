@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://c7x5c5q3p7cvh"]
+
+[ext_resource type="FontFile" uid="uid://cbpv82udopbi6" path="res://resources/Raibubblefont-Regular.otf" id="1_rj3sj"]
+
+[resource]
+default_font = ExtResource("1_rj3sj")
+default_font_size = 50

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bayrykq85qr0"]
+
+[ext_resource type="AudioStream" uid="uid://d3rwxd57klvsf" path="res://resources/Rai song_3.mp3" id="1_05ggv"]
+[ext_resource type="Script" uid="uid://s4bivkejfp5l" path="res://scripts/music.gd" id="2_ibx2e"]
+
+[node name="music" type="AudioStreamPlayer" unique_id=767967141]
+stream = ExtResource("1_05ggv")
+autoplay = true
+script = ExtResource("2_ibx2e")
