@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://7wqq6g853thj"
+path="res://.godot/imported/headphones.obj-017e5b68995e8d82e094be3b88592b97.mesh"
+
+[deps]
+
+files=["res://.godot/imported/headphones.obj-017e5b68995e8d82e094be3b88592b97.mesh"]
+
+source_file="res://blenderFiles/headphones.obj"
+dest_files=["res://.godot/imported/headphones.obj-017e5b68995e8d82e094be3b88592b97.mesh", "res://.godot/imported/headphones.obj-017e5b68995e8d82e094be3b88592b97.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -13,8 +13,16 @@ var stats = {
 }
 
 var settings = {
-	"volume":0
+	"volume":0,
+	"music":true
 }
+
+var items = {
+	"glasses":true,
+	"headphones":true
+}
+
+var notifier:RichTextLabel
 
 func updatePlayerSavedPosition(pos:Vector3):
 	stats["playerPos"] = pos

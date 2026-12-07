@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cy6o8j1qj8a2x"]
+
+[ext_resource type="Script" uid="uid://nieugi1d540v" path="res://scripts/highlight.gd" id="1_rw60p"]
+[ext_resource type="FontFile" uid="uid://cbpv82udopbi6" path="res://resources/Raibubblefont-Regular.otf" id="2_11l2q"]
+[ext_resource type="AudioStream" uid="uid://mdlshru5snv1" path="res://resources/audio/toggleON.mp3" id="3_dygv5"]
+[ext_resource type="AudioStream" uid="uid://mdukarbvq03l" path="res://resources/audio/toggleOFF.mp3" id="4_dyjgt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="itemLight" type="OmniLight3D" unique_id=1243031072]
+transform = Transform3D(1, -1.7881394e-08, -5.960464e-09, 1.7881394e-08, 1, -4.768372e-08, 5.960465e-09, 4.768372e-08, 1, 0, 0, 0)
+light_color = Color(1, 0.30588236, 1, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 0.0
+light_size = 1.0
+omni_range = 0.6737151
+script = ExtResource("1_rw60p")
+
+[node name="label3d" type="Label3D" parent="." unique_id=351661199]
+transform = Transform3D(-1, 2.8421714e-16, -8.742278e-08, 3.317125e-16, 1, 0, 8.742278e-08, 0, -1, 2.047018e-08, 1.1447754, -5.458715e-08)
+visible = false
+billboard = 1
+text = "E"
+font = ExtResource("2_11l2q")
+font_size = 200
+uppercase = true
+
+[node name="area3d" type="Area3D" parent="." unique_id=728376461]
+
+[node name="collisionShape3d" type="CollisionShape3D" parent="area3d" unique_id=1082228272]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="on" type="AudioStreamPlayer3D" parent="." unique_id=1572966185]
+stream = ExtResource("3_dygv5")
+
+[node name="off" type="AudioStreamPlayer3D" parent="." unique_id=55958957]
+stream = ExtResource("4_dyjgt")
+
+[connection signal="area_entered" from="area3d" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="area3d" to="." method="_on_area_3d_area_exited"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://6g80w85yecx3"]
+
+[ext_resource type="PackedScene" uid="uid://2ynxnhlcf7wk" path="res://blenderFiles/door.blend" id="1_jtu3s"]
+[ext_resource type="Script" uid="uid://c4lwwaqlna3w1" path="res://scenes/single/door.gd" id="2_ghw37"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(2, 8, 4)
+
+[node name="door" unique_id=1906252048 instance=ExtResource("1_jtu3s")]
+script = ExtResource("2_ghw37")
+
+[node name="area3d" type="Area3D" parent="." index="1" unique_id=2050726881]
+
+[node name="collisionShape3d" type="CollisionShape3D" parent="area3d" index="0" unique_id=306721317]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[connection signal="area_entered" from="area3d" to="." method="_on_area_3d_area_entered"]

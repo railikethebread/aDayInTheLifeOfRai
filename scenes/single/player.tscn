@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://8svudowp53ek" path="res://blenderFiles/personRiggedAnims.glb" id="1_40lpu"]
 [ext_resource type="Script" uid="uid://btyvwau481ljp" path="res://scripts/player.gd" id="1_l40og"]
 [ext_resource type="Script" uid="uid://bwmjninnyksno" path="res://scripts/playerUI.gd" id="3_7y2mj"]
+[ext_resource type="Theme" uid="uid://c7x5c5q3p7cvh" path="res://resources/textTheme.tres" id="4_na57f"]
+[ext_resource type="AudioStream" uid="uid://djvw1b4fjca34" path="res://resources/audio/walk.mp3" id="5_uh0fr"]
+[ext_resource type="Script" uid="uid://ct08bewc53rm2" path="res://scripts/sound.gd" id="5_upsaj"]
+[ext_resource type="AudioStream" uid="uid://dr4xlg3rrlypb" path="res://resources/audio/tinnitus.mp3" id="6_upsaj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 1.0
@@ -11,8 +15,9 @@ height = 6.75
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_tjgix"]
 auto_exposure_enabled = true
 dof_blur_far_enabled = true
-dof_blur_far_distance = 20.0
+dof_blur_far_distance = 80.0
 dof_blur_near_enabled = true
+dof_blur_near_distance = 1.0
 
 [sub_resource type="Gradient" id="Gradient_na57f"]
 offsets = PackedFloat32Array(0, 0.99375)
@@ -166,6 +171,48 @@ _data = {
 &"medPain": SubResource("Animation_upsaj")
 }
 
+[sub_resource type="Animation" id="Animation_e1xqj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rplvr"]
+resource_name = "notify"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 4, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_va6by"]
+_data = {
+&"RESET": SubResource("Animation_e1xqj"),
+&"notify": SubResource("Animation_rplvr")
+}
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_na57f"]
+thickness = 25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
 [node name="player" type="CharacterBody3D" unique_id=1897458893]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("1_l40og")
@@ -261,16 +308,97 @@ offset_bottom = 40.0
 script = ExtResource("3_7y2mj")
 
 [node name="painLevel" type="Label" parent="ui" unique_id=1920728248]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "PAIN:"
 
 [node name="lightLevel" type="Label" parent="ui" unique_id=240722821]
+visible = false
 layout_mode = 0
 offset_top = 34.0
 offset_right = 43.0
 offset_bottom = 57.0
 text = "LIGHT:"
+
+[node name="notifications" type="RichTextLabel" parent="ui" unique_id=1504644488]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 555.0
+offset_right = 974.0
+offset_bottom = 607.0
+theme = ExtResource("4_na57f")
+text = "testing"
+horizontal_alignment = 1
+
+[node name="animationPlayer" type="AnimationPlayer" parent="ui/notifications" unique_id=656674012]
+libraries/ = SubResource("AnimationLibrary_va6by")
+speed_scale = 3.0
+
+[node name="settings" type="ColorRect" parent="ui" unique_id=294100209]
+visible = false
+layout_mode = 0
+offset_left = -238.0
+offset_top = -187.0
+offset_right = 1355.0
+offset_bottom = 837.0
+color = Color(0.09803922, 0.09803922, 0.09803922, 0.9647059)
+
+[node name="quitButton" type="Button" parent="ui/settings" unique_id=1475745906]
+layout_mode = 0
+offset_left = 681.0
+offset_top = 688.0
+offset_right = 970.0
+offset_bottom = 811.0
+theme = ExtResource("4_na57f")
+theme_override_colors/font_color = Color(0.68235296, 0.68235296, 0.68235296, 1)
+theme_override_colors/font_hover_color = Color(0.7921569, 0.5058824, 0.9647059, 1)
+theme_override_font_sizes/font_size = 70
+text = "QUIT"
+flat = true
+
+[node name="volumeSlider" type="HSlider" parent="ui/settings" unique_id=646906276]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 295.0
+offset_right = 918.0
+offset_bottom = 354.0
+theme_override_styles/slider = SubResource("StyleBoxLine_na57f")
+min_value = -24.0
+max_value = 24.0
+rounded = true
+tick_count = 48
+ticks_position = 3
+
+[node name="text" type="RichTextLabel" parent="ui/settings" unique_id=103863522]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 236.0
+offset_right = 598.0
+offset_bottom = 299.0
+theme = ExtResource("4_na57f")
+text = "VOLUME"
+
+[node name="detectArea" type="Area3D" parent="." unique_id=232022592 groups=["player"]]
+
+[node name="collisionShape3d" type="CollisionShape3D" parent="detectArea" unique_id=1233422818]
+transform = Transform3D(5.9999995, 0, 0, 0, 5.9999995, 0, 0, 0, 6, 0, 3.910955, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="sound" type="Node3D" parent="." unique_id=473802677]
+script = ExtResource("5_upsaj")
+
+[node name="walk" type="AudioStreamPlayer3D" parent="sound" unique_id=245320888]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 4.7840323, 0)
+stream = ExtResource("5_uh0fr")
+attenuation_model = 1
+
+[node name="tinnitus" type="AudioStreamPlayer3D" parent="sound" unique_id=419597045]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 4.7840323, 0)
+stream = ExtResource("6_upsaj")
+
+[connection signal="pressed" from="ui/settings/quitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="value_changed" from="ui/settings/volumeSlider" to="." method="_on_volume_slider_value_changed"]
 
 [editable path="personRiggedAnims"]
