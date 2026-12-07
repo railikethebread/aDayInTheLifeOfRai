@@ -30,9 +30,9 @@ func _physics_process(delta: float) -> void:
 	if velocity == Vector3.ZERO and animator.current_animation != "idle":
 		animator.play("idle")
 	var pain = global.evaluatePain()
-	if pain <= 3:
+	if pain <= 0:
 		$Camera3D/animationPlayer.play("lowPain")
-	elif pain <= 6:
+	elif pain <= 1:
 		$Camera3D/animationPlayer.play("medPain")
 	else:
 		$Camera3D/animationPlayer.play("highPain")
@@ -44,9 +44,9 @@ func _input(event: InputEvent) -> void:
 	if not $ui/settings.visible:
 		global.updatePlayerSavedPosition(self.position)
 		var pain = global.evaluatePain()
-		if pain <= 3:
+		if pain <= 0:
 			$Camera3D/animationPlayer.play("lowPain")
-		elif pain <= 6:
+		elif pain <= 0:
 			$Camera3D/animationPlayer.play("medPain")
 		else:
 			$Camera3D/animationPlayer.play("highPain")
