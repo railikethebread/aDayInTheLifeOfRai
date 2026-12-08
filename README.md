@@ -1,6 +1,12 @@
 # A Day In The Life Of Rai
 ##### A game style simulation of chronic pain and illness
 
+# Credits
+### Lisa "creature" Todorova - Music
+### Raiden Block - Everything Else
+
+# Made with 100% authentic Human Suffering
+
 https://youtu.be/wvEmxBh3hNk
 (7/12/26)
 There were many aspects of this project that I was unable to complete during the time provided due to difficulties that arose with my health. There were multiple weeks where I was largely non functional, leaving me without the energy to work on this as often as I wanted to.
